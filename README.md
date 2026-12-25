@@ -1,33 +1,13 @@
-# Pravix Tech — Cloudflare test project
+# Pravix Test Bench
 
-A small React + Vite landing-page test project for validating GitHub Actions and Cloudflare Pages deployments.
+A small dependency-free website used to verify page rendering, local form validation, browser click events, automated tests and static build output.
 
-## Local development
+## Run locally
 
-```bash
-npm install
-npm run dev
-```
+- Node.js 22 or newer
+- `npm test`
+- `npm run build`
 
-## Checks
+No package installation, API keys, database, or secrets are required. The enquiry form is a local preview only; it does not send or store data.
 
-```bash
-npm test
-npm run build
-```
-
-## Cloudflare Pages
-
-- Framework preset: **Vite**
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Root directory: `/`
-- No environment variables required for this static demo.
-
-Connect this repository to Cloudflare Pages and deploy the `main` branch. Pull requests and non-production branches can create preview deployments.
-
-## Notes
-
-- The enquiry form opens the visitor's email application; this demo does not store submissions.
-- No API keys, tokens, or secrets are required.
-- This is a test project, not a finished commercial website.
+The build is written to `dist/`.

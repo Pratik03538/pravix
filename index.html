@@ -1,14 +1,53 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090d18" />
-    <meta name="description" content="Pravix Tech — technology, software and automation." />
-    <title>Pravix Tech | Test Deployment</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152a">
+  <meta name="description" content="Pravix interactive website test bench.">
+  <title>Pravix Test Bench</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Pravix home"><span class="brand-mark">P</span> pravix<span class="dot">.</span></a>
+    <span class="environment"><span class="pulse"></span> TEST ENVIRONMENT</span>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">PRAVIX LABS / QUICK CHECK</p>
+      <h1>A tiny website.<br><span>Real tests.</span></h1>
+      <p class="intro">A clean, interactive test page to verify rendering, JavaScript events, form validation and the production build.</p>
+      <div class="hero-meta"><span>NO DATABASE</span><span>NO API KEYS</span><span>NO THIRD-PARTY PACKAGES</span></div>
+    </section>
+
+    <section class="workspace" aria-label="Interactive website tests">
+      <article class="panel form-panel">
+        <div class="panel-head"><div><p class="eyebrow">01 / FORM CHECK</p><h2>Test the enquiry form</h2></div><span class="tag">INTERACTIVE</span></div>
+        <p class="muted">Enter sample details. The page validates them locally and creates a safe text preview. Nothing is sent or stored.</p>
+        <form id="lead-form" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Jane Doe" required>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required>
+          <label for="details">What should we test?</label>
+          <textarea id="details" name="details" rows="3" placeholder="I want to test the website form..." required></textarea>
+          <button class="button primary" type="submit">Validate details <span>↗</span></button>
+        </form>
+        <div id="form-result" class="result" role="status" aria-live="polite" hidden></div>
+      </article>
+
+      <article class="panel action-panel">
+        <div class="panel-head"><div><p class="eyebrow">02 / EVENT CHECK</p><h2>Run a live check</h2></div><span class="tag">JAVASCRIPT</span></div>
+        <p class="muted">Press the button to verify that browser events update the page correctly.</p>
+        <div class="counter"><strong id="run-count">0</strong><span>checks executed</span></div>
+        <button id="run-check" class="button secondary" type="button">Run interaction check</button>
+        <p id="run-status" class="run-status" role="status" aria-live="polite">Waiting for first check…</p>
+        <div class="check-list"><p><span class="check-icon">✓</span> Static page loaded</p><p><span class="check-icon">✓</span> No external runtime dependencies</p><p><span class="check-icon">✓</span> Local-only demo</p></div>
+      </article>
+    </section>
+    <footer><span>PRAVIX TEST BENCH</span><span>Built for verification · Not a production service</span></footer>
+  </main>
+</body>
 </html>

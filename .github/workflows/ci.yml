@@ -1,8 +1,9 @@
-name: Pravix CI
+name: Pravix Test Site CI
 
 on:
   push:
-    branches: [main, development]
+    branches:
+      - "**"
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,25 +12,24 @@ permissions:
   contents: read
 
 jobs:
-  build-and-test:
+  test-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - name: Install dependencies
-        run: npm install
-      - name: Run tests
+      - name: Run automated tests
         run: npm test
-      - name: Build production bundle
+      - name: Build static website
         run: npm run build
-      - name: Upload build output
+      - name: Verify build output
+        run: test -s dist/index.html && test -s dist/app.js && test -s dist/styles.css
+      - name: Upload test site
         uses: actions/upload-artifact@v4
         with:
-          name: pravix-test-dist
+          name: pravix-test-site
           path: dist/
           if-no-files-found: error
