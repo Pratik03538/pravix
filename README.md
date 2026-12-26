@@ -1,33 +1,20 @@
-# Pravix Tech — Cloudflare test project
+# Pravix Tech
 
-A small React + Vite landing-page test project for validating GitHub Actions and Cloudflare Pages deployments.
+Pravix Tech is a lightweight React + Vite website for presenting its web development, business automation and custom software services.
 
-## Local development
+## Development
 
-```bash
-npm install
-npm run dev
-```
+- Node.js 22+
+- `npm install`
+- `npm run dev`
 
-## Checks
+## Verification
 
-```bash
-npm test
-npm run build
-```
+- `npm test`
+- `npm run build`
 
-## Cloudflare Pages
+The production bundle is generated in `dist/`, which is the Cloudflare Pages output directory.
 
-- Framework preset: **Vite**
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Root directory: `/`
-- No environment variables required for this static demo.
+## Contact form
 
-Connect this repository to Cloudflare Pages and deploy the `main` branch. Pull requests and non-production branches can create preview deployments.
-
-## Notes
-
-- The enquiry form opens the visitor's email application; this demo does not store submissions.
-- No API keys, tokens, or secrets are required.
-- This is a test project, not a finished commercial website.
+The enquiry form opens the visitor's configured email application addressed to `hello@pravix.tech`. It does not send or store submissions on a server. A backend enquiry workflow can be added separately.

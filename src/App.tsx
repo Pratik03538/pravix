@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { FormEvent } from "react";
 
 const services = [
   { number: "01", title: "Web Development", description: "Fast, responsive websites built around your business." },
@@ -10,7 +11,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [email, setEmail] = useState("");
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const subject = encodeURIComponent("Project enquiry — Pravix Tech");
     const body = encodeURIComponent(`Please contact me at: ${email}\n\nI would like to discuss a project.`);
