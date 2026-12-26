@@ -11,3 +11,5 @@ A small dependency-free website used to verify page rendering, local form valida
 No package installation, API keys, database, or secrets are required. The enquiry form is a local preview only; it does not send or store data.
 
 The build is written to `dist/`.
+
+Cloudflare Pages deployment smoke check: 2026-12-26.
