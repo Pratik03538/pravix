@@ -1,24 +1,28 @@
 # Pravix Tech
 
-Pravix Tech is a lightweight React + Vite website for presenting web development, business automation and custom software services.
+Company website for Pravix Tech, built with React, TypeScript and Vite.
 
-## Development
+## Run locally
 
 - Node.js 22+
 - `npm install`
 - `npm run dev`
 
-## Verification
+## Verify
 
 - `npm test`
 - `npm run build`
 
-The production bundle is generated in `dist/`, which is the Cloudflare Pages output directory.
+The production bundle is generated in `dist/`, configured as the Cloudflare Pages output directory.
+
+## Brand assets
+
+The approved user-supplied animated logo is stored at `public/assets/pravix-tech-logo.gif`. The browser favicon is provided as `public/favicon.svg`.
+
+## Enquiries
+
+The enquiry form prepares an email to `hello@pravix.tech` in the visitor's configured email app. This static frontend does not transmit enquiries to a server or store submitted personal information. Before launch, verify that the mailbox is active or connect a server-side form provider with an appropriate privacy notice.
 
 ## Deployment
 
-Cloudflare Pages is connected to this repository. Production branch: `main`. Build command: `npm run build`. Output directory: `dist`.
-
-## Contact form
-
-The enquiry form opens the visitor's configured email application addressed to `hello@pravix.tech`. It does not send or store submissions on a server. A backend enquiry workflow can be added separately.
+The existing Cloudflare Pages configuration uses `npm run build` and the `dist/` output directory. This change is prepared on a feature branch; merging it to the production branch is a separate deployment step.

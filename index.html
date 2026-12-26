@@ -1,14 +1,180 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090d18" />
-    <meta name="description" content="Pravix Tech builds modern websites, practical business automations and custom software for ambitious businesses." />
-    <title>Pravix Tech | Web Development, Automation & Custom Software</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Pravix Tech designs and builds practical websites, custom software, customer portals and business automation for growing teams.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pravix Tech — Digital products built around your business">
+  <meta property="og:description" content="Websites, custom software and connected workflows. Thoughtful technology, built for real work.">
+  <meta property="og:image" content="/assets/pravix-tech-logo.gif">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Pravix Tech | Websites, Software & Business Automation</title>
+  <style>
+    :root{font-family:"DM Sans",sans-serif;color:#142238;background:#f7f9fc;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#142238;--muted:#627087;--blue:#147cc2;--cyan:#18b7c9;--line:#e3e9f1;--paper:#fff;--wash:#eef4f9;--navy:#0d2037}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;min-width:320px;background:#f7f9fc}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}.eyebrow{display:flex;align-items:center;gap:10px;color:#147bb7;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:2px;background:linear-gradient(90deg,#087fc3,#22bfcc);border-radius:2px}
+    .header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(247,249,252,.93);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font:800 20px Manrope,sans-serif;letter-spacing:-.8px}.brand-symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--navy);color:white;font-size:13px;letter-spacing:-2px}.brand-symbol span{color:#23bad0}.nav{display:flex;align-items:center;gap:30px;font-size:13px;color:#546279}.nav a:hover{color:#087fbb}.nav .nav-button{padding:11px 17px;background:var(--navy);color:white;border-radius:8px;font-weight:700}.nav .nav-button:hover{background:#17446a;color:white}.menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:42px;height:40px;color:var(--ink);font-size:20px}
+    .hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:56px;padding:84px 0 80px;min-height:610px}.hero h1{font:800 clamp(46px,6.1vw,76px)/1.06 Manrope,sans-serif;letter-spacing:-3.5px;margin:22px 0 20px;max-width:650px}.hero h1 span{color:#137cbb}.lead{font-size:17px;line-height:1.8;color:var(--muted);max-width:570px}.actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:14px 19px;border-radius:8px;font-size:13px;font-weight:700;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--navy);color:white;box-shadow:0 9px 20px rgba(13,32,55,.13)}.btn-primary:hover{background:#17446a}.btn-secondary{border:1px solid #ced8e4;background:#fff;color:var(--ink)}.btn-secondary:hover{border-color:#8ca9bf}.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:34px;color:#65758b;font-size:12px}.hero-meta span{display:flex;align-items:center;gap:8px}.check{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:#e1f4f4;color:#087e90;font-size:11px;font-weight:800}
+    .hero-art{position:relative;min-height:440px;border:1px solid #e3eaf1;border-radius:24px;background:linear-gradient(145deg,#fff,#f0f6fa);display:grid;place-items:center;overflow:hidden;box-shadow:0 24px 70px rgba(22,50,77,.07)}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(20,124,194,.1);border-radius:50%;width:360px;height:360px}.hero-art:after{width:470px;height:470px}.art-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(18,93,145,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,93,145,.045) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(135deg,transparent 8%,#000 48%,transparent 92%)}.logo-stage{position:relative;z-index:1;width:min(76%,340px);display:grid;place-items:center}.logo-stage img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 15px 20px rgba(15,48,80,.09))}.art-caption{position:absolute;z-index:2;bottom:23px;left:25px;right:25px;display:flex;justify-content:space-between;align-items:center;color:#718198;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}.art-caption b{color:#1586b8;font-weight:700}
+    .trust-strip{border-block:1px solid var(--line);background:#fff}.trust-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.trust-inner span{font-size:11px;color:#718096;letter-spacing:1.3px;font-weight:700}.trust-inner strong{font:700 12px Manrope,sans-serif;color:#33445a;letter-spacing:.5px}
+    section{scroll-margin-top:90px}.section{padding:96px 0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:38px;margin-bottom:38px}.section-heading h2,.approach h2,.contact h2{font:800 clamp(34px,4.2vw,52px)/1.12 Manrope,sans-serif;letter-spacing:-2px;margin:16px 0 0}.section-heading h2 span,.approach h2 span,.contact h2 span{color:#137fbb}.section-heading p{max-width:420px;margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service-card{position:relative;min-height:245px;padding:26px;border:1px solid var(--line);border-radius:13px;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}.service-card:hover{transform:translateY(-4px);border-color:#c4dce9;box-shadow:0 16px 36px rgba(22,50,77,.07)}.service-top{display:flex;align-items:center;justify-content:space-between}.service-num{font-size:11px;font-weight:700;color:#8b9aab}.service-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#eaf5fa;color:#107bb5}.service-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.service-card h3{font:700 18px Manrope,sans-serif;margin:28px 0 10px;letter-spacing:-.35px}.service-card p{font-size:13px;color:var(--muted);line-height:1.75;margin:0;max-width:310px}.service-link{display:inline-flex;margin-top:18px;font-size:12px;font-weight:700;color:#127cb5}.service-link span{margin-left:7px}
+    .solutions-band{background:#102941;color:white;padding:90px 0}.solutions-band .eyebrow{color:#81d9e5}.solutions-band .section-heading h2{color:white}.solutions-band .section-heading p{color:#b6c7d5}.solution-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.solution-card{border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.045);padding:23px;min-height:184px}.solution-card small{font-size:10px;color:#76d2e2;font-weight:700;letter-spacing:1.4px}.solution-card h3{font:700 16px Manrope,sans-serif;margin:18px 0 9px}.solution-card p{color:#b6c7d5;font-size:12px;line-height:1.7;margin:0}
+    .approach{display:grid;grid-template-columns:.9fr 1.1fr;gap:75px;align-items:start}.approach-copy p{color:var(--muted);font-size:14px;line-height:1.9;max-width:420px;margin-top:22px}.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:50px 1fr;gap:18px;padding:21px 0;border-bottom:1px solid var(--line)}.step-num{font:700 15px Manrope;color:#1685b9}.step h3{font:700 16px Manrope;margin:0 0 6px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    .principles{background:#eef4f8;padding:70px 0}.principle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.principle{border-left:2px solid #70c5d3;padding-left:16px}.principle h3{font:700 14px Manrope;margin:0 0 7px}.principle p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+    .faq-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:72px}.faq-intro p{color:var(--muted);font-size:14px;line-height:1.8;max-width:330px}.faq-list{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:19px 0}summary{list-style:none;cursor:pointer;font:700 15px Manrope;display:flex;justify-content:space-between;align-items:center;gap:16px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:500 22px Manrope;color:#1384b9}details[open] summary:after{content:"−"}details p{color:var(--muted);font-size:13px;line-height:1.8;max-width:700px;margin:13px 28px 0 0}
+    .contact-section{padding:86px 0;background:#eaf2f7}.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}.contact h2{font-size:clamp(38px,4.5vw,56px)}.contact-copy p{max-width:410px;color:var(--muted);font-size:14px;line-height:1.8}.contact-note{margin-top:28px;display:flex;gap:12px;align-items:flex-start;color:#52647b;font-size:12px;line-height:1.7}.contact-note b{color:#127fb6}.form{background:#fff;border:1px solid #dce6ef;border-radius:14px;padding:27px;box-shadow:0 16px 42px rgba(22,50,77,.06)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#354960}.field input,.field select,.field textarea{width:100%;border:1px solid #dbe3eb;border-radius:7px;background:#fff;padding:12px 13px;font-size:13px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6cb8d3;box-shadow:0 0 0 3px rgba(23,145,187,.1)}.field textarea{min-height:112px;resize:vertical}.form-submit{width:100%;margin-top:17px;border:0;cursor:pointer}.form-privacy{font-size:10px;color:#7b899b;line-height:1.6;margin:11px 0 0}.form-status{display:none;margin-top:12px;font-size:12px;color:#146c4d}
+    .footer{background:#0d2037;color:#d7e1ea;padding:50px 0 23px}.footer-top{display:flex;justify-content:space-between;gap:32px;padding-bottom:35px;border-bottom:1px solid rgba(255,255,255,.13)}.footer-brand .brand{color:#fff}.footer-brand p{max-width:300px;color:#a9bac9;font-size:12px;line-height:1.8}.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:#c0ceda}.footer-links a:hover{color:#71d4e2}.footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;color:#92a5b7;font-size:10px}.footer-bottom a{color:#c6d6e2}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}.skip-link{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px;z-index:50}.skip-link:focus{left:8px}
+    @media(max-width:900px){.hero{gap:30px;min-height:0;padding:70px 0}.hero-art{min-height:360px}.service-grid{grid-template-columns:repeat(2,1fr)}.solution-grid{grid-template-columns:repeat(2,1fr)}.approach{gap:38px}.principle-grid{grid-template-columns:repeat(2,1fr)}.faq-layout{gap:35px}.contact{gap:35px}}
+    @media(max-width:680px){.wrap{width:calc(100% - 36px)}.header{height:70px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:69px;left:0;right:0;padding:20px 18px 22px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 16px 25px rgba(13,32,55,.08);flex-direction:column;align-items:stretch;gap:18px}.nav.open{display:flex}.nav .nav-button{text-align:center}.hero{grid-template-columns:1fr;padding:58px 0 58px;gap:34px}.hero h1{font-size:clamp(43px,13vw,60px);letter-spacing:-2.7px}.lead{font-size:15px}.hero-art{min-height:310px;border-radius:18px}.logo-stage{width:min(68%,250px)}.art-caption{left:17px;right:17px;bottom:16px;font-size:8px}.trust-inner{padding:20px 0;justify-content:flex-start;gap:16px 24px}.trust-inner span{width:100%}.section{padding:70px 0}.section-heading{display:block;margin-bottom:28px}.section-heading p{margin-top:18px}.service-grid{grid-template-columns:1fr}.service-card{min-height:210px}.solutions-band{padding:70px 0}.solution-grid{grid-template-columns:1fr 1fr}.solution-card{padding:18px;min-height:170px}.approach{grid-template-columns:1fr;gap:25px}.principles{padding:55px 0}.principle-grid{gap:22px 15px}.faq-layout{grid-template-columns:1fr;gap:22px}.contact-section{padding:65px 0}.contact{grid-template-columns:1fr;gap:28px}.form{padding:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-top{display:block}.footer-links{margin-top:28px}.footer-bottom{display:block;line-height:2}.footer-bottom span{display:block}.actions .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn,.service-card{transition:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Pravix Tech home"><span class="brand-symbol">P<span>V</span></span><span>Pravix Tech</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">☰</button>
+      <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#capabilities">Capabilities</a><a href="#solutions">Solutions</a><a href="#approach">Our approach</a><a href="#faq">FAQs</a><a class="nav-button" href="#contact">Start a project&nbsp; ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" id="top">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">Independent technology studio</div>
+        <h1>Make technology<br><span>work for you.</span></h1>
+        <p class="lead">Practical websites, custom software and connected workflows—designed around the way your business actually works.</p>
+        <div class="actions"><a class="btn btn-primary" href="#contact">Discuss a project <span>↗</span></a><a class="btn btn-secondary" href="#capabilities">Explore capabilities</a></div>
+        <div class="hero-meta"><span><i class="check">✓</i> Clear scope</span><span><i class="check">✓</i> Direct communication</span><span><i class="check">✓</i> Built to evolve</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Pravix Tech animated brand logo">
+        <div class="art-grid"></div>
+        <div class="logo-stage"><img src="/assets/pravix-tech-logo.gif" width="224" height="224" alt="Pravix Tech animated P and V logo" fetchpriority="high"></div>
+        <div class="art-caption"><span>Digital systems, made useful</span><b>Build with intention.</b></div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="wrap trust-inner"><span>What we bring together</span><strong>WEB EXPERIENCES</strong><strong>CUSTOM SOFTWARE</strong><strong>BUSINESS AUTOMATION</strong><strong>CONNECTED SYSTEMS</strong></div></div>
+
+    <section class="section wrap" id="capabilities">
+      <div class="section-heading reveal"><div><div class="eyebrow">What we do</div><h2>Good ideas deserve<br><span>good execution.</span></h2></div><p>From the first customer touchpoint to the work happening behind the scenes, we build digital tools that solve real business problems.</p></div>
+      <div class="service-grid">
+        <article class="service-card reveal"><div class="service-top"><span class="service-num">01 / WEB</span><span class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8m-4-3v3"/></svg></span></div><h3>Websites & digital experiences</h3><p>Business websites, landing pages and online stores that explain your offer clearly and help customers take the next step.</p><a class="service-link" href="#contact">Discuss a website <span>↗</span></a></article>
+        <article class="service-card reveal"><div class="service-top"><span class="service-num">02 / BUILD</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-9-4 10"/></svg></span></div><h3>Custom software & portals</h3><p>Purpose-built dashboards, portals and internal tools for the work that off-the-shelf software does not quite fit.</p><a class="service-link" href="#contact">Discuss software <span>↗</span></a></article>
+        <article class="service-card reveal"><div class="service-top"><span class="service-num">03 / FLOW</span><span class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M17.5 10v4M6.5 10v7h7.5"/></svg></span></div><h3>Business automation</h3><p>Connect everyday tools, reduce repetitive steps and keep important information moving to the right place.</p><a class="service-link" href="#contact">Discuss automation <span>↗</span></a></article>
+        <article class="service-card reveal"><div class="service-top"><span class="service-num">04 / CUSTOMER</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div><h3>CRM & customer workflows</h3><p>Organise enquiries, follow-ups and customer information with practical workflows your team can actually use.</p><a class="service-link" href="#contact">Discuss a CRM <span>↗</span></a></article>
+        <article class="service-card reveal"><div class="service-top"><span class="service-num">05 / CONNECT</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 7V4m8 16v-3M4 8h4v4H4zM16 4h4v4h-4zM8 10h4a4 4 0 0 1 4 4v2m-4 2h8"/></svg></span></div><h3>API & system integrations</h3><p>Make services work together through reliable APIs, sensible data flows and carefully scoped integrations.</p><a class="service-link" href="#contact">Discuss integrations <span>↗</span></a></article>
+        <article class="service-card reveal"><div class="service-top"><span class="service-num">06 / INTELLIGENCE</span><span class="service-icon"><svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 15 1 2.5 2 1-2 1-1 2.5-1-2.5-2-1 2-1 1-2.5Z"/></svg></span></div><h3>AI-enabled solutions</h3><p>Use AI where it has a clear job to do—assisting a workflow, sorting information or improving access to knowledge.</p><a class="service-link" href="#contact">Discuss an AI use case <span>↗</span></a></article>
+      </div>
+    </section>
+
+    <section class="solutions-band" id="solutions"><div class="wrap">
+      <div class="section-heading reveal"><div><div class="eyebrow">Where we can help</div><h2>Start with the<br><span>business challenge.</span></h2></div><p>Every company is different. We shape the right combination of design, software and automation around the outcome you need.</p></div>
+      <div class="solution-grid">
+        <article class="solution-card reveal"><small>01 / PRESENCE</small><h3>Get your business online</h3><p>A professional website, service pages and enquiry journey that give customers a clear next step.</p></article>
+        <article class="solution-card reveal"><small>02 / OPERATIONS</small><h3>Bring daily work together</h3><p>Booking requests, records, dashboards and clearer hand-offs between people.</p></article>
+        <article class="solution-card reveal"><small>03 / CUSTOMER FLOW</small><h3>Keep leads moving</h3><p>Capture enquiries, track conversations and make follow-ups easier to manage.</p></article>
+        <article class="solution-card reveal"><small>04 / EFFICIENCY</small><h3>Spend less time on repeat work</h3><p>Connected forms, updates and notifications that reduce manual effort.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section wrap approach" id="approach">
+      <div class="approach-copy reveal"><div class="eyebrow">A clear process</div><h2>Thoughtful from first call <span>to launch.</span></h2><p>Good delivery is not just about writing code. It is about agreeing on the right problem, keeping decisions clear and making progress visible.</p><a class="btn btn-secondary" href="#contact">Tell us what you're building&nbsp; ↗</a></div>
+      <div class="steps">
+        <article class="step reveal"><div class="step-num">01</div><div><h3>Understand</h3><p>We start with your goals, users and the friction you want to remove.</p></div></article>
+        <article class="step reveal"><div class="step-num">02</div><div><h3>Shape the scope</h3><p>We agree what to build first, what can wait and what success should look like.</p></div></article>
+        <article class="step reveal"><div class="step-num">03</div><div><h3>Build & review</h3><p>Work is delivered in clear stages so you can review progress and give feedback.</p></div></article>
+        <article class="step reveal"><div class="step-num">04</div><div><h3>Launch & improve</h3><p>We prepare the release and discuss sensible next steps, support and improvements.</p></div></article>
+      </div>
+    </section>
+
+    <section class="principles"><div class="wrap principle-grid">
+      <div class="principle reveal"><h3>Clarity before code</h3><p>Understand the problem and agree the scope before building.</p></div>
+      <div class="principle reveal"><h3>Security in the details</h3><p>Consider access, data handling and sensible defaults from the start.</p></div>
+      <div class="principle reveal"><h3>Built to be maintained</h3><p>Prefer understandable solutions that can be supported and improved.</p></div>
+      <div class="principle reveal"><h3>Direct communication</h3><p>Know what is happening, what is next and what needs a decision.</p></div>
+    </div></section>
+
+    <section class="section wrap faq-layout" id="faq">
+      <div class="faq-intro reveal"><div class="eyebrow">Questions, answered</div><h2>Before we<br><span>get started.</span></h2><p>A few basics about the way projects are scoped and delivered.</p></div>
+      <div class="faq-list reveal">
+        <details><summary>What kind of businesses do you work with?</summary><p>We can work with startups, local businesses, service providers and growing teams. The best fit is a business with a clear problem to solve and an open line of communication.</p></details>
+        <details><summary>How much does a project cost?</summary><p>Pricing depends on scope, integrations, content and delivery requirements. After an initial discussion, we outline deliverables, assumptions, timeline and a fixed or milestone-based estimate.</p></details>
+        <details><summary>Can you support a website after launch?</summary><p>Yes. Updates, maintenance and ongoing improvements can be scoped as a separate support plan. Coverage, response windows and exclusions are agreed before work begins.</p></details>
+        <details><summary>Do you use ready-made tools or build from scratch?</summary><p>We choose the simplest reliable approach. When an existing platform is enough, we prefer using it. Custom development is reserved for needs that justify it.</p></details>
+        <details><summary>How does the enquiry form work?</summary><p>This first version opens your email application with the details you enter. It does not silently send or store personal information on a server.</p></details>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact"><div class="wrap contact">
+      <div class="contact-copy reveal"><div class="eyebrow">Have a project in mind?</div><h2>Let's make it<br><span>practical.</span></h2><p>Tell us what you want to improve, build or connect. A useful first conversation starts with the problem—not a pre-written package.</p><div class="contact-note"><span class="check">↗</span><span><b>Prefer email?</b><br><a href="mailto:hello@pravix.tech">hello@pravix.tech</a></span></div></div>
+      <form class="form reveal" id="project-form">
+        <div class="form-grid">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Name" required></div>
+          <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+          <div class="field"><label for="service">What do you need?</label><select id="service" name="service" required><option value="">Select a service</option><option>Website or online store</option><option>Custom software or portal</option><option>Business automation</option><option>CRM or customer workflow</option><option>API or system integration</option><option>AI-enabled solution</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="budget">Indicative budget</label><select id="budget" name="budget"><option>To be discussed</option><option>Under ₹10,000</option><option>₹10,000–₹25,000</option><option>₹25,000–₹50,000</option><option>₹50,000–₹1 lakh</option><option>₹1 lakh+</option></select></div>
+          <div class="field full"><label for="details">A little about the project</label><textarea id="details" name="details" placeholder="What are you trying to make easier or possible?"></textarea></div>
+        </div>
+        <button class="btn btn-primary form-submit" type="submit">Prepare project enquiry <span>↗</span></button>
+        <p class="form-privacy">Your details are used only to prepare an email draft in your email app. This page does not submit data to a server.</p>
+        <p class="form-status" id="form-status" role="status">Your email app should open with the enquiry details.</p>
+      </form>
+    </div></section>
+  </main>
+
+  <footer class="footer"><div class="wrap">
+    <div class="footer-top"><div class="footer-brand"><a class="brand" href="#top"><span class="brand-symbol">P<span>V</span></span><span>Pravix Tech</span></a><p>Thoughtful technology for real business needs. Websites, software and workflows built with purpose.</p></div><div class="footer-links"><a href="#capabilities">Capabilities</a><a href="#solutions">Solutions</a><a href="#approach">Our approach</a><a href="#faq">FAQs</a><a href="mailto:hello@pravix.tech">Email us</a></div></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Pravix Tech. All rights reserved.</span><span>Build · Connect · Simplify</span><a href="#top">Back to top ↑</a></div>
+  </div></footer>
+  <script>
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("#primary-nav");
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      toggle.textContent = open ? "×" : "☰";
+    });
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation"); toggle.textContent = "☰";
+    }));
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    const form = document.querySelector("#project-form");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const subject = encodeURIComponent("Project enquiry — Pravix Tech");
+      const body = encodeURIComponent([
+        "Name: " + data.get("name"),
+        "Email: " + data.get("email"),
+        "Service: " + data.get("service"),
+        "Budget: " + data.get("budget"),
+        "",
+        "Project details:",
+        data.get("details") || "Not provided"
+      ].join("\n"));
+      document.querySelector("#form-status").style.display = "block";
+      window.location.href = "mailto:hello@pravix.tech?subject=" + subject + "&body=" + body;
+    });
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+      }), { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+    } else {
+      document.querySelectorAll(".reveal").forEach((item) => item.classList.add("visible"));
+    }
+  </script>
+</body>
 </html>
