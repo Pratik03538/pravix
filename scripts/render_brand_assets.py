@@ -10,7 +10,8 @@ ASSETS = ROOT / "public" / "assets"
 SVG_SOURCE = ASSETS / "brand-source.svg"
 LOGO = ASSETS / "logo.png"
 ANIMATED = ASSETS / "logo-animated.png"
-SOCIAL = ASSETS / "social-card.png"\nLOCKUP = ASSETS / "logo-lockup.png"
+SOCIAL = ASSETS / "social-card.png"
+LOCKUP = ASSETS / "logo-lockup.png"
 
 def get_font(size: int, bold: bool = False):
     candidates = [
@@ -94,13 +95,16 @@ def main() -> None:
         raise SystemExit(f"Missing vector brand source: {SVG_SOURCE}")
     base = render_logo()
     render_apng(base)
+    render_lockup(base)
     render_social_card(base)
     if Image.open(LOGO).size != (512, 512):
         raise SystemExit("logo.png must be a 512px transparent PNG.")
     apng = Image.open(ANIMATED)
     if apng.format != "PNG" or apng.size != (512, 512) or getattr(apng, "n_frames", 1) < 8:
         raise SystemExit("logo-animated.png must be a 512px APNG with at least 8 frames.")
-    if Image.open(LOCKUP).size != (1260, 300):\n        raise SystemExit("logo-lockup.png must be 1260x300.")\n    if Image.open(SOCIAL).size != (1200, 630):
+    if Image.open(LOCKUP).size != (1260, 300):\n        raise SystemExit("logo-lockup.png must be 1260x300.")\n    if Image.open(LOCKUP).size != (1260, 300):
+        raise SystemExit("logo-lockup.png must be 1260x300.")
+    if Image.open(SOCIAL).size != (1200, 630):
         raise SystemExit("social-card.png must be 1200x630.")
     for path in (LOGO, ANIMATED, LOCKUP, SOCIAL):
         print(f"{path.relative_to(ROOT)}: {path.stat().st_size} bytes")
