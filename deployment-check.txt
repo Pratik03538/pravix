@@ -1,0 +1,2 @@
+Cloudflare Pages Git integration smoke test.
+The site build is configured to run npm run build and publish dist/.
