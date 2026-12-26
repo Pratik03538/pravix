@@ -10,7 +10,7 @@ ASSETS = ROOT / "public" / "assets"
 SVG_SOURCE = ASSETS / "brand-source.svg"
 LOGO = ASSETS / "logo.png"
 ANIMATED = ASSETS / "logo-animated.png"
-SOCIAL = ASSETS / "social-card.png"
+SOCIAL = ASSETS / "social-card.png"\nLOCKUP = ASSETS / "logo-lockup.png"
 
 def get_font(size: int, bold: bool = False):
     candidates = [
@@ -58,6 +58,18 @@ def render_apng(base: Image.Image) -> None:
     frames[0].save(ANIMATED, format="PNG", save_all=True, append_images=frames[1:], duration=135,
                    loop=0, disposal=2, blend=0, optimize=True, compress_level=9)
 
+def render_lockup(base: Image.Image) -> None:
+    canvas = Image.new("RGBA", (1260, 300), (0, 0, 0, 0))
+    canvas.alpha_composite(base.resize((250, 250), Image.Resampling.LANCZOS), (12, 25))
+    draw = ImageDraw.Draw(canvas)
+    strong = get_font(88, True)
+    regular = get_font(24, True)
+    draw.text((292, 86), "PRAVIX", font=strong, fill=(13, 37, 59, 255), stroke_width=0)
+    x = int(draw.textlength("PRAVIX", font=strong)) + 303
+    draw.text((x, 86), "TECH", font=strong, fill=(17, 151, 190, 255), stroke_width=0)
+    draw.text((300, 190), "BUILD  ·  CONNECT  ·  SIMPLIFY", font=regular, fill=(91, 116, 136, 255))
+    canvas.save(LOCKUP, format="PNG", optimize=True, compress_level=9)
+
 def render_social_card(base: Image.Image) -> None:
     width, height = 1200, 630
     card = Image.new("RGBA", (width, height), (248, 250, 252, 255))
@@ -69,10 +81,10 @@ def render_social_card(base: Image.Image) -> None:
     card.alpha_composite(base.resize((66, 66), Image.Resampling.LANCZOS), (70, 73))
     draw = ImageDraw.Draw(card)
     draw.text((151, 94), "PRAVIX TECH", font=get_font(23, True), fill=(16, 39, 60, 255))
-    draw.text((78, 220), "Technology that", font=get_font(54, True), fill=(16, 39, 60, 255))
-    draw.text((78, 286), "moves work forward.", font=get_font(54, True), fill=(17, 132, 181, 255))
-    draw.text((82, 397), "Websites, software and connected workflows", font=get_font(20), fill=(91, 111, 130, 255))
-    draw.text((82, 431), "designed around your business.", font=get_font(20), fill=(91, 111, 130, 255))
+    draw.text((78, 218), "Build smarter.", font=get_font(57, True), fill=(16, 39, 60, 255))
+    draw.text((78, 286), "Grow with technology.", font=get_font(49, True), fill=(17, 132, 181, 255))
+    draw.text((82, 394), "Websites, software and connected workflows", font=get_font(19), fill=(91, 111, 130, 255))
+    draw.text((82, 426), "designed around your business.", font=get_font(19), fill=(91, 111, 130, 255))
     draw.text((82, 540), "BUILD  ·  CONNECT  ·  SIMPLIFY", font=get_font(15, True), fill=(18, 130, 168, 255))
     card.alpha_composite(base.resize((350, 350), Image.Resampling.LANCZOS), (725, 140))
     card.convert("RGB").save(SOCIAL, format="PNG", optimize=True, compress_level=9)
@@ -88,9 +100,9 @@ def main() -> None:
     apng = Image.open(ANIMATED)
     if apng.format != "PNG" or apng.size != (512, 512) or getattr(apng, "n_frames", 1) < 8:
         raise SystemExit("logo-animated.png must be a 512px APNG with at least 8 frames.")
-    if Image.open(SOCIAL).size != (1200, 630):
+    if Image.open(LOCKUP).size != (1260, 300):\n        raise SystemExit("logo-lockup.png must be 1260x300.")\n    if Image.open(SOCIAL).size != (1200, 630):
         raise SystemExit("social-card.png must be 1200x630.")
-    for path in (LOGO, ANIMATED, SOCIAL):
+    for path in (LOGO, ANIMATED, LOCKUP, SOCIAL):
         print(f"{path.relative_to(ROOT)}: {path.stat().st_size} bytes")
     print(f"APNG frames: {apng.n_frames}")
 

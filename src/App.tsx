@@ -80,46 +80,23 @@ export default function App() {
       <div id="main-content">
         <section className="hero container" aria-labelledby="hero-title">
           <div className="hero-copy-block reveal">
-            <div className="eyebrow"><i/> INDEPENDENT TECHNOLOGY STUDIO</div>
-            <h1 id="hero-title">Digital systems<br/><span>that work better.</span></h1>
-            <p className="hero-lede">Pravix Tech designs and builds thoughtful websites, custom software and connected workflows for businesses ready to work smarter.</p>
-            <div className="hero-actions"><a className="button button-dark" href="#contact">Start a conversation <Arrow/></a><a className="button button-quiet" href="#capabilities">Explore our services <span>↓</span></a></div>
+            <div className="eyebrow"><i/> DIGITAL PRODUCTS · SOFTWARE · AUTOMATION</div>
+            <h1 id="hero-title">Build smarter.<br/><span>Grow with technology.</span></h1>
+            <p className="hero-lede">We design, build and connect websites, custom software and business workflows—made around the way you work and ready to grow with you.</p>
+            <div className="hero-actions"><a className="button button-dark" href="#contact">Start a project <Arrow/></a><a className="button button-quiet" href="#capabilities">Explore capabilities <span>↓</span></a></div>
             <div className="hero-proof"><span><i/> Clear scope</span><span><i/> Thoughtful engineering</span><span><i/> Support beyond launch</span></div>
+            <div className="hero-delivery-line"><span>DISCOVER</span><i/><span>DESIGN</span><i/><span>BUILD</span><i/><span>SUPPORT</span></div>
           </div>
-          <div className="hero-visual reveal" aria-label="Illustrative preview of a connected business workflow">
-            <div className="workspace-preview">
-              <div className="preview-topbar">
-                <div className="preview-brand"><img src="/assets/logo.png" alt="Pravix Tech P and V logo" width="34" height="34"/><span>PRAVIX <b>TECH</b></span></div>
-                <span className="preview-kicker">DIGITAL WORKSPACE <i/></span>
-              </div>
-              <div className="preview-heading">
-                <span className="preview-overline">DESIGNED AROUND YOUR BUSINESS</span>
-                <h2>One connected view<br/><em>of the work that matters.</em></h2>
-                <p>A considered system brings customer experiences and everyday operations together.</p>
-              </div>
-              <div className="preview-flow" aria-label="Example flow from website enquiry to team follow-up">
-                <div className="preview-step">
-                  <span className="step-index">01</span><span className="step-icon"><Icon kind="web"/></span>
-                  <b>Website</b><small>Capture an enquiry</small>
-                </div>
-                <span className="preview-connector"><i/></span>
-                <div className="preview-step">
-                  <span className="step-index">02</span><span className="step-icon step-icon-cyan"><Icon kind="people"/></span>
-                  <b>Customer record</b><small>Keep details together</small>
-                </div>
-                <span className="preview-connector"><i/></span>
-                <div className="preview-step">
-                  <span className="step-index">03</span><span className="step-icon step-icon-violet"><Icon kind="flow"/></span>
-                  <b>Team follow-up</b><small>Make the next step clear</small>
-                </div>
-              </div>
-              <div className="preview-bottom">
-                <span><img src="/assets/logo-animated.png" alt="" width="30" height="30"/> <b>Built with purpose.</b></span>
-                <small>ILLUSTRATIVE WORKFLOW · NOT A LIVE PRODUCT</small>
-              </div>
+          <figure className="hero-visual reveal">
+            <div className="hero-image-frame">
+              <img src="/assets/hero-tech-scene.webp" alt="Concept visualization of a modern software workspace with analytics dashboard and connected web, AI, cloud and business solution panels" width="1200" height="765" fetchPriority="high"/>
+              <div className="hero-image-topline"><span className="hero-image-brand"><img src="/assets/logo.png" alt="" width="23" height="23"/> PRAVIX TECH</span><span className="hero-image-label"><i/> CONCEPT VISUAL</span></div>
             </div>
-            <span className="preview-side-note">DESIGN <i/> BUILD <i/> CONNECT</span>
-          </div>
+            <figcaption className="hero-image-caption">
+              <span className="hero-caption-copy"><b>Technology, made useful.</b><small>WEB · SOFTWARE · AUTOMATION · AI</small></span>
+              <a className="hero-caption-link" href="#workflows" aria-label="Explore connected workflows"><Arrow/></a>
+            </figcaption>
+          </figure>
         </section>
 
         <section className="ticker" aria-label="Core capabilities"><div className="container ticker-inner"><span>WHAT WE BRING TOGETHER</span><b>Web experiences</b><i/><b>Custom software</b><i/><b>Business automation</b><i/><b>Connected systems</b></div></section>
