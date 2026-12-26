@@ -21,7 +21,7 @@ The approved user-supplied animated logo is stored at `public/assets/pravix-tech
 
 ## Enquiries
 
-The enquiry form prepares an email to `hello@pravix.tech` in the visitor's configured email app. This static frontend does not transmit enquiries to a server or store submitted personal information. Before launch, verify that the mailbox is active or connect a server-side form provider with an appropriate privacy notice.
+The enquiry form is preview-only and does not send or store submitted data. No contact email has been configured yet. Before launch, add a verified business email or a server-side form endpoint and publish an appropriate privacy notice.
 
 ## Deployment
 

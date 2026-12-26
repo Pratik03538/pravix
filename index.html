@@ -116,7 +116,7 @@
     </section>
 
     <section class="contact-section" id="contact"><div class="wrap contact">
-      <div class="contact-copy reveal"><div class="eyebrow">Have a project in mind?</div><h2>Let's make it<br><span>practical.</span></h2><p>Tell us what you want to improve, build or connect. A useful first conversation starts with the problem—not a pre-written package.</p><div class="contact-note"><span class="check">↗</span><span><b>Prefer email?</b><br><a href="mailto:hello@pravix.tech">hello@pravix.tech</a></span></div></div>
+      <div class="contact-copy reveal"><div class="eyebrow">Have a project in mind?</div><h2>Let's make it<br><span>practical.</span></h2><p>Tell us what you want to improve, build or connect. A useful first conversation starts with the problem—not a pre-written package.</p><div class="contact-note"><span class="check">i</span><span><b>Project enquiries</b><br>Verified business contact details will be added before public launch.</span></div></div>
       <form class="form reveal" id="project-form">
         <div class="form-grid">
           <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Name" required></div>
@@ -126,14 +126,14 @@
           <div class="field full"><label for="details">A little about the project</label><textarea id="details" name="details" placeholder="What are you trying to make easier or possible?"></textarea></div>
         </div>
         <button class="btn btn-primary form-submit" type="submit">Prepare project enquiry <span>↗</span></button>
-        <p class="form-privacy">Your details are used only to prepare an email draft in your email app. This page does not submit data to a server.</p>
+        <p class="form-privacy">This form is a preview only. It does not send or store the information you enter.</p>
         <p class="form-status" id="form-status" role="status">Your email app should open with the enquiry details.</p>
       </form>
     </div></section>
   </main>
 
   <footer class="footer"><div class="wrap">
-    <div class="footer-top"><div class="footer-brand"><a class="brand" href="#top"><span class="brand-symbol">P<span>V</span></span><span>Pravix Tech</span></a><p>Thoughtful technology for real business needs. Websites, software and workflows built with purpose.</p></div><div class="footer-links"><a href="#capabilities">Capabilities</a><a href="#solutions">Solutions</a><a href="#approach">Our approach</a><a href="#faq">FAQs</a><a href="mailto:hello@pravix.tech">Email us</a></div></div>
+    <div class="footer-top"><div class="footer-brand"><a class="brand" href="#top"><span class="brand-symbol">P<span>V</span></span><span>Pravix Tech</span></a><p>Thoughtful technology for real business needs. Websites, software and workflows built with purpose.</p></div><div class="footer-links"><a href="#capabilities">Capabilities</a><a href="#solutions">Solutions</a><a href="#approach">Our approach</a><a href="#faq">FAQs</a><a href="#contact">Project enquiries</a></div></div>
     <div class="footer-bottom"><span>© <span id="year"></span> Pravix Tech. All rights reserved.</span><span>Build · Connect · Simplify</span><a href="#top">Back to top ↑</a></div>
   </div></footer>
   <script>
@@ -153,19 +153,10 @@
     const form = document.querySelector("#project-form");
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const data = new FormData(form);
-      const subject = encodeURIComponent("Project enquiry — Pravix Tech");
-      const body = encodeURIComponent([
-        "Name: " + data.get("name"),
-        "Email: " + data.get("email"),
-        "Service: " + data.get("service"),
-        "Budget: " + data.get("budget"),
-        "",
-        "Project details:",
-        data.get("details") || "Not provided"
-      ].join("\n"));
-      document.querySelector("#form-status").style.display = "block";
-      window.location.href = "mailto:hello@pravix.tech?subject=" + subject + "&body=" + body;
+      const status = document.querySelector("#form-status");
+      status.textContent = "Thanks for your interest. The enquiry form is not connected yet, so your details have not been sent or stored. Please check back after verified contact details are published.";
+      status.style.display = "block";
+      form.reset();
     });
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
