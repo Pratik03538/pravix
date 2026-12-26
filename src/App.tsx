@@ -93,7 +93,7 @@ export default function App() {
               <div className="hero-image-topline"><span className="hero-image-brand"><img src="/assets/logo.png" alt="" width="23" height="23"/> PRAVIX TECH</span><span className="hero-image-label"><i/> CONCEPT VISUAL</span></div>
             </div>
             <figcaption className="hero-image-caption">
-              <span className="hero-caption-copy"><b>Technology, made useful.</b><small>WEB · SOFTWARE · AUTOMATION · AI</small></span>
+              <span className="hero-caption-copy"><img src="/assets/logo-animated.png" alt="" width="34" height="34"/><span><b>Technology, made useful.</b><small>WEB · SOFTWARE · AUTOMATION · AI</small></span></span>
               <a className="hero-caption-link" href="#workflows" aria-label="Explore connected workflows"><Arrow/></a>
             </figcaption>
           </figure>
