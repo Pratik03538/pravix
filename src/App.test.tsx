@@ -36,6 +36,8 @@ describe("Pravix Tech homepage", () => {
 
   it("includes responsive navigation, metadata and reduced-motion support", () => {
     expect(html).toContain("/assets/social-card.png");
+    expect(html).not.toContain("\\n  <meta");
+    expect(html).not.toContain("\\n  <link");
     expect(html).toContain("/assets/logo.png");
     expect(app).toContain('aria-controls="primary-navigation"');
     expect(styles).toContain("@media(max-width:760px)");
