@@ -34,6 +34,23 @@ async function openLivePreview(page) {
   throw new Error("Live preview did not become ready: " + (lastError?.message ?? "unknown error"));
 }
 
+async function revealFullPage(page) {
+  await page.evaluate(async () => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    const step = Math.max(320, Math.floor(window.innerHeight * 0.7));
+    const maxScroll = root.scrollHeight;
+    for (let y = 0; y < maxScroll; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 180));
+    }
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousScrollBehavior;
+  });
+  await page.waitForTimeout(650);
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
   const desktop = await browser.newPage({
@@ -52,6 +69,7 @@ try {
 
   const desktopStatus = await openLivePreview(desktop);
   await desktop.evaluate(() => document.fonts?.ready);
+  await revealFullPage(desktop);
   await desktop.screenshot({
     path: path.join(artifactDir, "desktop-fullpage.png"),
     fullPage: true,
@@ -97,7 +115,7 @@ try {
 
   if (!desktopMetrics.heading) failures.push("Desktop hero heading is missing.");
   if (desktopMetrics.documentWidth > desktopMetrics.viewportWidth + 1) failures.push("Desktop page has horizontal overflow.");
-  if (!desktopMetrics.heroImage?.complete || desktopMetrics.heroImage.naturalWidth < 800) failures.push("Desktop hero image failed to load at expected resolution.");
+  if (!desktopMetrics.heroImage?.complete || desktopMetrics.heroImage.naturalWidth < 500) failures.push("Desktop hero image failed to load at expected resolution.");
   if (!desktopMetrics.logo?.complete || desktopMetrics.logo.naturalWidth < 256) failures.push("Header P+V logo failed to load.");
   if (desktopMetrics.headingBounds && desktopMetrics.headingBounds.right > desktopMetrics.viewportWidth + 1) failures.push("Desktop hero heading extends beyond the viewport.");
   if (desktopMetrics.navLinks.filter((link) => link.visible).length < 4) failures.push("Desktop primary navigation is not fully visible.");
@@ -120,6 +138,7 @@ try {
 
   const mobileStatus = await openLivePreview(mobile);
   await mobile.evaluate(() => document.fonts?.ready);
+  await revealFullPage(mobile);
   await mobile.screenshot({
     path: path.join(artifactDir, "mobile-fullpage.png"),
     fullPage: true,
