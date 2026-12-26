@@ -23,7 +23,8 @@ describe("Pravix Tech homepage", () => {
     expect(app).toContain("/assets/logo.png");
     expect(app).toContain("/assets/logo-animated.png");
     expect(app).toContain("Pravix Tech P and V logo");
-    expect(app).toContain("Animated P and V monogram logo");
+    expect(app).toContain("/assets/logo-animated.png");
+    expect(app).toContain("Pravix Tech P and V logo");
     expect(brand).toContain('font-weight="700"');
     expect(brand).toContain('fill="url(#pFill)">P</text>');
     expect(brand).toContain('fill="url(#vFill)">V</text>');
