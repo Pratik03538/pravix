@@ -59,7 +59,7 @@ export default function App() {
         <form className="contact-form" onSubmit={handleSubmit}><label htmlFor="email">Your email address</label><div className="input-row"><input id="email" type="email" placeholder="you@company.com" value={email} onChange={(event) => setEmail(event.target.value)} required /><button type="submit" aria-label="Send enquiry">↗</button></div><small>This demo opens your email app. No data is stored.</small></form>
       </section>
 
-      <footer className="footer container"><a className="brand" href="#"><span className="brand-mark">P</span> pravix<span className="brand-dot">.</span>tech</a><span>© {new Date().getFullYear()} Pravix Tech. Test project.</span><a href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</a></footer>
+      <footer className="footer container"><a className="brand" href="#"><span className="brand-mark">P</span> pravix<span className="brand-dot">.</span>tech</a><span>© {new Date().getFullYear()} Pravix Tech. Technology that gets work moving.</span><a href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</a></footer>
     </main>
   );
 }
