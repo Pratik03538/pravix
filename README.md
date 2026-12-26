@@ -1,28 +1,27 @@
 # Pravix Tech
 
-Company website for Pravix Tech, built with React, TypeScript and Vite.
+Responsive technology-company homepage built with React, TypeScript and Vite.
 
 ## Run locally
+- Node.js 20 or later
+- npm install
+- npm run dev
 
-- Node.js 22+
-- `npm install`
-- `npm run dev`
-
-## Verify
-
-- `npm test`
-- `npm run build`
-
-The production bundle is generated in `dist/`, configured as the Cloudflare Pages output directory.
+## Validate
+- npm test
+- npm run build
 
 ## Brand assets
+- public/assets/brand-source.svg — editable vector source for the original abstract interlocking-ribbon symbol.
+- public/assets/logo.png — transparent 512px PNG generated from the vector source.
+- public/assets/logo-animated.png — animated PNG (APNG), generated from the same mark.
+- public/assets/social-card.png — 1200x630 social preview.
+- scripts/render_brand_assets.py — reproducible renderer used by GitHub Actions.
 
-The approved user-supplied animated logo is stored at `public/assets/pravix-tech-logo.gif`. The browser favicon is provided as `public/favicon.svg`.
+The identity is an abstract symbol, not a letter monogram and not a copy of the uploaded GIF.
 
-## Enquiries
-
-The enquiry form is preview-only and does not send or store submitted data. No contact email has been configured yet. Before launch, add a verified business email or a server-side form endpoint and publish an appropriate privacy notice.
+## Enquiry form
+The form is preview-only. It does not send or store visitor data. Before public launch, connect a secure server-side form endpoint or a verified business contact method and publish the appropriate privacy information.
 
 ## Deployment
-
-The existing Cloudflare Pages configuration uses `npm run build` and the `dist/` output directory. This change is prepared on a feature branch; merging it to the production branch is a separate deployment step.
+Vite outputs the production bundle to dist/. Cloudflare Pages should use npm run build with dist as the output directory.

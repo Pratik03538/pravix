@@ -1,0 +1,97 @@
+"""Render transparent logo.png, animated logo-animated.png APNG and social-card.png."""
+from __future__ import annotations
+import math
+from pathlib import Path
+import cairosvg
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "public" / "assets"
+SVG_SOURCE = ASSETS / "brand-source.svg"
+LOGO = ASSETS / "logo.png"
+ANIMATED = ASSETS / "logo-animated.png"
+SOCIAL = ASSETS / "social-card.png"
+
+def get_font(size: int, bold: bool = False):
+    candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+    ]
+    for path in candidates:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+def render_logo() -> Image.Image:
+    cairosvg.svg2png(url=str(SVG_SOURCE), write_to=str(LOGO), output_width=512, output_height=512)
+    return Image.open(LOGO).convert("RGBA")
+
+def render_apng(base: Image.Image) -> None:
+    size = 224
+    mark = base.resize((size, size), Image.Resampling.LANCZOS)
+    alpha = mark.getchannel("A")
+    blurred = alpha.filter(ImageFilter.GaussianBlur(12))
+    frames = []
+    count = 12
+    for index in range(count):
+        phase = math.tau * index / count
+        intensity = .42 + .24 * math.sin(phase)
+        glow_mask = blurred.point(lambda value: int(value * intensity * .34))
+        glow = Image.new("RGBA", (size, size), (22, 209, 220, 0))
+        glow.putalpha(glow_mask)
+        sweep_mask = Image.new("L", (size, size), 0)
+        draw = ImageDraw.Draw(sweep_mask)
+        x = int(-size * .25 + (size * 1.5) * (index / (count - 1)))
+        draw.polygon([(x - 8, 0), (x + 5, 0), (x - 52, size), (x - 65, size)], fill=66)
+        sweep_mask = sweep_mask.filter(ImageFilter.GaussianBlur(7))
+        sweep_mask = ImageChops.multiply(sweep_mask, alpha)
+        sheen = Image.new("RGBA", (size, size), (202, 251, 255, 0))
+        sheen.putalpha(sweep_mask)
+        orbit = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        ox = size / 2 + 81 * math.cos(phase - math.pi / 2)
+        oy = size / 2 + 81 * math.sin(phase - math.pi / 2)
+        ImageDraw.Draw(orbit).ellipse((ox - 3, oy - 3, ox + 3, oy + 3), fill=(137, 245, 249, 205))
+        orbit = orbit.filter(ImageFilter.GaussianBlur(2.2))
+        frame = Image.alpha_composite(Image.alpha_composite(mark, glow), sheen)
+        frames.append(Image.alpha_composite(frame, orbit))
+    frames[0].save(ANIMATED, format="PNG", save_all=True, append_images=frames[1:], duration=135,
+                   loop=0, disposal=2, blend=0, optimize=True, compress_level=9)
+
+def render_social_card(base: Image.Image) -> None:
+    width, height = 1200, 630
+    card = Image.new("RGBA", (width, height), (248, 250, 252, 255))
+    panel = Image.new("RGBA", (520, height), (7, 25, 43, 255))
+    halo = Image.new("RGBA", panel.size, (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((55, 82, 485, 525), fill=(10, 153, 190, 92))
+    panel = Image.alpha_composite(panel, halo.filter(ImageFilter.GaussianBlur(82)))
+    card.alpha_composite(panel, (width - 520, 0))
+    card.alpha_composite(base.resize((66, 66), Image.Resampling.LANCZOS), (70, 73))
+    draw = ImageDraw.Draw(card)
+    draw.text((151, 94), "PRAVIX TECH", font=get_font(23, True), fill=(16, 39, 60, 255))
+    draw.text((78, 220), "Technology that", font=get_font(54, True), fill=(16, 39, 60, 255))
+    draw.text((78, 286), "moves work forward.", font=get_font(54, True), fill=(17, 132, 181, 255))
+    draw.text((82, 397), "Websites, software and connected workflows", font=get_font(20), fill=(91, 111, 130, 255))
+    draw.text((82, 431), "designed around your business.", font=get_font(20), fill=(91, 111, 130, 255))
+    draw.text((82, 540), "BUILD  ·  CONNECT  ·  SIMPLIFY", font=get_font(15, True), fill=(18, 130, 168, 255))
+    card.alpha_composite(base.resize((350, 350), Image.Resampling.LANCZOS), (725, 140))
+    card.convert("RGB").save(SOCIAL, format="PNG", optimize=True, compress_level=9)
+
+def main() -> None:
+    if not SVG_SOURCE.exists():
+        raise SystemExit(f"Missing vector brand source: {SVG_SOURCE}")
+    base = render_logo()
+    render_apng(base)
+    render_social_card(base)
+    if Image.open(LOGO).size != (512, 512):
+        raise SystemExit("logo.png must be a 512px transparent PNG.")
+    apng = Image.open(ANIMATED)
+    if apng.format != "PNG" or getattr(apng, "n_frames", 1) < 8:
+        raise SystemExit("logo-animated.png must be an APNG with at least 8 frames.")
+    if Image.open(SOCIAL).size != (1200, 630):
+        raise SystemExit("social-card.png must be 1200x630.")
+    for path in (LOGO, ANIMATED, SOCIAL):
+        print(f"{path.relative_to(ROOT)}: {path.stat().st_size} bytes")
+    print(f"APNG frames: {apng.n_frames}")
+
+if __name__ == "__main__":
+    main()
