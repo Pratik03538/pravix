@@ -102,7 +102,7 @@ def main() -> None:
     apng = Image.open(ANIMATED)
     if apng.format != "PNG" or apng.size != (512, 512) or getattr(apng, "n_frames", 1) < 8:
         raise SystemExit("logo-animated.png must be a 512px APNG with at least 8 frames.")
-    if Image.open(LOCKUP).size != (1260, 300):\n        raise SystemExit("logo-lockup.png must be 1260x300.")\n    if Image.open(LOCKUP).size != (1260, 300):
+    if Image.open(LOCKUP).size != (1260, 300):
         raise SystemExit("logo-lockup.png must be 1260x300.")
     if Image.open(SOCIAL).size != (1200, 630):
         raise SystemExit("social-card.png must be 1200x630.")
