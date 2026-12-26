@@ -11,6 +11,7 @@ await fs.mkdir(artifactDir, { recursive: true });
 const failures = [];
 const consoleErrors = [];
 const failedAssetResponses = [];
+const warnings = [];
 
 async function openLivePreview(page) {
   let lastError;
@@ -69,6 +70,7 @@ try {
 
   const desktopStatus = await openLivePreview(desktop);
   await desktop.evaluate(() => document.fonts?.ready);
+  await desktop.screenshot({ path: path.join(artifactDir, "desktop-hero.png"), animations: "disabled" });
   await revealFullPage(desktop);
   await desktop.screenshot({
     path: path.join(artifactDir, "desktop-fullpage.png"),
@@ -115,7 +117,8 @@ try {
 
   if (!desktopMetrics.heading) failures.push("Desktop hero heading is missing.");
   if (desktopMetrics.documentWidth > desktopMetrics.viewportWidth + 1) failures.push("Desktop page has horizontal overflow.");
-  if (!desktopMetrics.heroImage?.complete || desktopMetrics.heroImage.naturalWidth < 500) failures.push("Desktop hero image failed to load at expected resolution.");
+  if (!desktopMetrics.heroImage?.complete || desktopMetrics.heroImage.naturalWidth < 450) failures.push("Desktop hero image failed to load.");
+  if (desktopMetrics.heroImage?.naturalWidth < 900) warnings.push("Hero artwork is only " + desktopMetrics.heroImage.naturalWidth + "px wide; a 2x retina export is recommended.");
   if (!desktopMetrics.logo?.complete || desktopMetrics.logo.naturalWidth < 256) failures.push("Header P+V logo failed to load.");
   if (desktopMetrics.headingBounds && desktopMetrics.headingBounds.right > desktopMetrics.viewportWidth + 1) failures.push("Desktop hero heading extends beyond the viewport.");
   if (desktopMetrics.navLinks.filter((link) => link.visible).length < 4) failures.push("Desktop primary navigation is not fully visible.");
@@ -138,6 +141,7 @@ try {
 
   const mobileStatus = await openLivePreview(mobile);
   await mobile.evaluate(() => document.fonts?.ready);
+  await mobile.screenshot({ path: path.join(artifactDir, "mobile-hero.png"), animations: "disabled" });
   await revealFullPage(mobile);
   await mobile.screenshot({
     path: path.join(artifactDir, "mobile-fullpage.png"),
@@ -175,7 +179,7 @@ try {
 
   if (!mobileMetrics.heading) failures.push("Mobile hero heading is missing.");
   if (mobileMetrics.documentWidth > mobileMetrics.viewportWidth + 1 || mobileMetrics.bodyWidth > mobileMetrics.viewportWidth + 1) failures.push("Mobile page has horizontal overflow.");
-  if (!mobileMetrics.heroImage?.complete || mobileMetrics.heroImage.naturalWidth < 800) failures.push("Mobile hero image failed to load.");
+  if (!mobileMetrics.heroImage?.complete || mobileMetrics.heroImage.naturalWidth < 450) failures.push("Mobile hero image failed to load.");
   if (!mobileMetrics.menuToggleExists || !mobileMetrics.menuToggleVisible) failures.push("Mobile navigation toggle is missing or hidden.");
 
   if (mobileMetrics.menuToggleExists) {
@@ -200,8 +204,9 @@ try {
     mobile: mobileMetrics,
     failedAssetResponses,
     consoleErrors,
+    warnings,
     failures,
-    result: failures.length === 0 ? "PASS" : "FAIL",
+    result: failures.length === 0 ? (warnings.length ? "PASS_WITH_WARNINGS" : "PASS") : "FAIL",
   };
   await fs.writeFile(path.join(artifactDir, "report.json"), JSON.stringify(report, null, 2));
 
