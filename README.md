@@ -14,7 +14,7 @@ Responsive technology-company homepage built with React, TypeScript and Vite.
 ## Brand assets
 - `public/assets/brand-source.svg` — editable vector master for the **P+V monogram**.
 - `public/assets/logo.png` — transparent 512×512 P+V logo.
-- `public/assets/logo-animated.png` — animated PNG (APNG) with a subtle light sweep across the P+V mark.
+- `public/assets/logo-animated.png` — 512×512 animated PNG (APNG) with a subtle light sweep across the P+V mark.
 - `public/assets/social-card.png` — 1200×630 social preview.
 - `scripts/render_brand_assets.py` — reproducible renderer used by GitHub Actions.
 

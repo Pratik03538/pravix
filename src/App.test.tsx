@@ -25,6 +25,7 @@ describe("Pravix Tech homepage", () => {
     expect(brand).toContain('fill="url(#vFill)">V</text>');
     expect(brand).not.toContain(">R</text>");
     expect(app).not.toContain("pravix-tech-logo.gif");
+    expect(renderer).toContain("size = 512");
     expect(renderer).toContain("APNG frames");
   });
 

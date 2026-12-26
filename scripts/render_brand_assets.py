@@ -27,10 +27,11 @@ def render_logo() -> Image.Image:
     return Image.open(LOGO).convert("RGBA")
 
 def render_apng(base: Image.Image) -> None:
-    size = 224
+    size = 512
+    scale = size / 224
     mark = base.resize((size, size), Image.Resampling.LANCZOS)
     alpha = mark.getchannel("A")
-    blurred = alpha.filter(ImageFilter.GaussianBlur(12))
+    blurred = alpha.filter(ImageFilter.GaussianBlur(12 * scale))
     frames = []
     count = 12
     for index in range(count):
@@ -42,16 +43,16 @@ def render_apng(base: Image.Image) -> None:
         sweep_mask = Image.new("L", (size, size), 0)
         draw = ImageDraw.Draw(sweep_mask)
         x = int(-size * .25 + (size * 1.5) * (index / (count - 1)))
-        draw.polygon([(x - 8, 0), (x + 5, 0), (x - 52, size), (x - 65, size)], fill=66)
-        sweep_mask = sweep_mask.filter(ImageFilter.GaussianBlur(7))
+        draw.polygon([(x - 8 * scale, 0), (x + 5 * scale, 0), (x - 52 * scale, size), (x - 65 * scale, size)], fill=66)
+        sweep_mask = sweep_mask.filter(ImageFilter.GaussianBlur(7 * scale))
         sweep_mask = ImageChops.multiply(sweep_mask, alpha)
         sheen = Image.new("RGBA", (size, size), (202, 251, 255, 0))
         sheen.putalpha(sweep_mask)
         orbit = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        ox = size / 2 + 81 * math.cos(phase - math.pi / 2)
-        oy = size / 2 + 81 * math.sin(phase - math.pi / 2)
-        ImageDraw.Draw(orbit).ellipse((ox - 3, oy - 3, ox + 3, oy + 3), fill=(137, 245, 249, 205))
-        orbit = orbit.filter(ImageFilter.GaussianBlur(2.2))
+        ox = size / 2 + 81 * scale * math.cos(phase - math.pi / 2)
+        oy = size / 2 + 81 * scale * math.sin(phase - math.pi / 2)
+        ImageDraw.Draw(orbit).ellipse((ox - 3 * scale, oy - 3 * scale, ox + 3 * scale, oy + 3 * scale), fill=(137, 245, 249, 205))
+        orbit = orbit.filter(ImageFilter.GaussianBlur(2.2 * scale))
         frame = Image.alpha_composite(Image.alpha_composite(mark, glow), sheen)
         frames.append(Image.alpha_composite(frame, orbit))
     frames[0].save(ANIMATED, format="PNG", save_all=True, append_images=frames[1:], duration=135,
@@ -85,8 +86,8 @@ def main() -> None:
     if Image.open(LOGO).size != (512, 512):
         raise SystemExit("logo.png must be a 512px transparent PNG.")
     apng = Image.open(ANIMATED)
-    if apng.format != "PNG" or getattr(apng, "n_frames", 1) < 8:
-        raise SystemExit("logo-animated.png must be an APNG with at least 8 frames.")
+    if apng.format != "PNG" or apng.size != (512, 512) or getattr(apng, "n_frames", 1) < 8:
+        raise SystemExit("logo-animated.png must be a 512px APNG with at least 8 frames.")
     if Image.open(SOCIAL).size != (1200, 630):
         raise SystemExit("social-card.png must be 1200x630.")
     for path in (LOGO, ANIMATED, SOCIAL):
