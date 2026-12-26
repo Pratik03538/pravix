@@ -86,10 +86,10 @@ export default function App() {
             <div className="hero-actions"><a className="button button-dark" href="#contact">Tell us what you need <Arrow/></a><a className="button button-quiet" href="#capabilities">Explore capabilities <span>↓</span></a></div>
             <div className="hero-proof"><span><i/> Clear scope</span><span><i/> Thoughtful engineering</span><span><i/> Built to evolve</span></div>
           </div>
-          <div className="hero-visual reveal" aria-label="Pravix Tech abstract animated brand artwork">
+          <div className="hero-visual reveal" aria-label="Pravix Tech P and V monogram">
             <div className="visual-grid"/><div className="visual-orbit visual-orbit-one"/><div className="visual-orbit visual-orbit-two"/>
             <div className="visual-topline"><span>PRAVIX / DIGITAL SYSTEMS</span><span>DESIGN · BUILD · CONNECT</span></div>
-            <div className="visual-core"><div className="core-glow"/><img src="/assets/logo-animated.png" alt="Animated abstract ribbon logo" width="224" height="224" fetchPriority="high"/></div>
+            <div className="visual-core"><div className="core-glow"/><img src="/assets/logo-animated.png" alt="Animated P and V monogram logo" width="224" height="224" fetchPriority="high"/></div>
             <div className="floating-card floating-card-left"><small>A CLEAR START</small><b>Ideas into systems</b><div className="mini-flow"><i/><i/><i/><i/></div></div>
             <div className="floating-card floating-card-right"><span className="mini-icon"><Icon kind="link"/></span><span><b>Connected by design</b><small>One considered workflow</small></span><i className="status-pip"/></div>
             <div className="visual-caption"><span>Technology, with intention.</span><span>BUILD WITH PURPOSE</span></div>

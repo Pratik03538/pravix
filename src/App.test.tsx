@@ -6,6 +6,7 @@ describe("Pravix Tech homepage", () => {
   const html = readFileSync("index.html", "utf8");
   const styles = readFileSync("src/style.css", "utf8");
   const renderer = readFileSync("scripts/render_brand_assets.py", "utf8");
+  const brand = readFileSync("public/assets/brand-source.svg", "utf8");
 
   it("presents the company services and connected workflow story", () => {
     expect(app).toContain("Websites & digital experiences");
@@ -15,10 +16,16 @@ describe("Pravix Tech homepage", () => {
     expect(app).toContain("Make the pieces");
   });
 
-  it("uses an abstract mark and animated PNG asset, not the uploaded GIF", () => {
+  it("uses a P+V lettermark and animated PNG asset, not the abstract symbol or old GIF", () => {
     expect(app).toContain("/assets/logo.png");
     expect(app).toContain("/assets/logo-animated.png");
+    expect(app).toContain("Animated P and V monogram logo");
+    expect(brand).toContain('font-weight="700"');
+    expect(brand).toContain('fill="url(#pFill)">P</text>');
+    expect(brand).toContain('fill="url(#vFill)">V</text>');
+    expect(brand).not.toContain(">R</text>");
     expect(app).not.toContain("pravix-tech-logo.gif");
+    expect(renderer).toContain("APNG frames");
   });
 
   it("does not claim the preview enquiry form sends or stores data", () => {
@@ -34,7 +41,5 @@ describe("Pravix Tech homepage", () => {
     expect(app).toContain('aria-controls="primary-navigation"');
     expect(styles).toContain("@media(max-width:760px)");
     expect(styles).toContain("prefers-reduced-motion:reduce");
-    expect(renderer).toContain("logo-animated.png");
-    expect(renderer).toContain("APNG frames");
   });
 });

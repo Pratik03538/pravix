@@ -1,17 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="outer" x1="92" y1="70" x2="426" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#123C64"/><stop offset=".42" stop-color="#176E9E"/><stop offset=".74" stop-color="#159FB7"/><stop offset="1" stop-color="#39D0D2"/></linearGradient>
-    <linearGradient id="inner" x1="135" y1="115" x2="380" y2="385" gradientUnits="userSpaceOnUse"><stop stop-color="#27C6D0"/><stop offset=".46" stop-color="#147FB0"/><stop offset="1" stop-color="#0D2A49"/></linearGradient>
-    <linearGradient id="shine" x1="118" y1="80" x2="360" y2="408" gradientUnits="userSpaceOnUse"><stop stop-color="#E7FFFF" stop-opacity=".85"/><stop offset=".45" stop-color="#75E2E8" stop-opacity=".33"/><stop offset="1" stop-color="#DFFFFF" stop-opacity=".04"/></linearGradient>
-    <filter id="shadow" x="33" y="30" width="450" height="455" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="blur"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="pFill" x1="70" y1="72" x2="270" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183B62"/><stop offset=".58" stop-color="#102A49"/><stop offset="1" stop-color="#091B31"/>
+    </linearGradient>
+    <linearGradient id="vFill" x1="258" y1="90" x2="465" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#31D5E0"/><stop offset=".45" stop-color="#149FC8"/><stop offset="1" stop-color="#176DAD"/>
+    </linearGradient>
+    <linearGradient id="vShine" x1="300" y1="100" x2="410" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1FFFF" stop-opacity=".78"/><stop offset=".38" stop-color="#A6F8FB" stop-opacity=".18"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="24" y="35" width="472" height="450" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="11" result="blur"/><feOffset dy="9"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-  <g filter="url(#shadow)">
-    <path fill="url(#outer)" fill-rule="evenodd" d="M256 61C352 61 429 133 429 227C429 312 366 386 281 408C195 431 101 380 77 293C54 209 99 117 180 78C205 66 231 61 256 61ZM256 143C211 143 167 174 154 216C137 272 171 327 226 342C286 359 348 322 361 264C373 211 333 160 283 146C274 144 265 143 256 143Z"/>
-    <path d="M174 119C216 148 238 180 239 216" stroke="#0A2948" stroke-width="27" stroke-linecap="round" opacity=".96"/>
-    <path d="M239 216C240 263 270 296 311 304" stroke="#0A2948" stroke-width="27" stroke-linecap="round" opacity=".96"/>
-    <path d="M311 304C347 310 380 286 393 250" stroke="#0A2948" stroke-width="27" stroke-linecap="round" opacity=".96"/>
-    <path d="M174 119C216 148 238 180 239 216" stroke="url(#shine)" stroke-width="7" stroke-linecap="round" opacity=".7"/>
-    <path d="M239 216C240 263 270 296 311 304" stroke="url(#shine)" stroke-width="7" stroke-linecap="round" opacity=".6"/>
-    <path d="M311 304C347 310 380 286 393 250" stroke="url(#shine)" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <g filter="url(#softShadow)">
+    <text x="42" y="392" textLength="251" lengthAdjust="spacingAndGlyphs" font-family="DejaVu Sans" font-size="376" font-weight="700" fill="url(#pFill)">P</text>
+    <text x="278" y="392" textLength="211" lengthAdjust="spacingAndGlyphs" font-family="DejaVu Sans" font-size="376" font-weight="700" fill="url(#vFill)">V</text>
+    <path d="M294 112L365 351" stroke="url(#vShine)" stroke-width="3" stroke-linecap="round" opacity=".48"/>
   </g>
 </svg>
