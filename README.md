@@ -1,24 +1,31 @@
 # Pravix Tech
 
-Pravix Tech is a lightweight React + Vite website for presenting web development, business automation and custom software services.
+Responsive technology studio website built with React, TypeScript and Vite.
 
-## Development
-
-- Node.js 22+
+## Local development
+- Node.js 20 or later
 - `npm install`
 - `npm run dev`
 
-## Verification
-
+## Validation
 - `npm test`
 - `npm run build`
 
-The production bundle is generated in `dist/`, which is the Cloudflare Pages output directory.
+## Brand identity
+- `public/assets/brand-source.svg` — editable vector master for the custom P+V monogram.
+- `public/assets/logo.png` — transparent 512×512 static mark.
+- `public/assets/logo-animated.png` — 512×512 APNG with a restrained light sweep.
+- `public/assets/logo-lockup.png` — horizontal PRAVIX TECH logo lockup.
+- `public/assets/social-card.png` — 1200×630 social preview.
+
+The symbol contains only the letters P and V. The company name is a separate wordmark.
+
+## Hero artwork
+- `public/assets/hero-tech-scene.webp` — original generated concept visual for the homepage hero.
+- It is explicitly labelled as a concept illustration, not a screenshot of a live customer product or deployed dashboard.
+
+## Enquiry form
+The website enquiry form is preview-only. It does not send or store submitted visitor information. Connect a verified business contact or secure server-side form endpoint before public launch.
 
 ## Deployment
-
-Cloudflare Pages is connected to this repository. Production branch: `main`. Build command: `npm run build`. Output directory: `dist`.
-
-## Contact form
-
-The enquiry form opens the visitor's configured email application addressed to `hello@pravix.tech`. It does not send or store submissions on a server. A backend enquiry workflow can be added separately.
+Vite outputs the production site to `dist/`. Cloudflare Pages uses `npm run build` with `dist` as the output directory.
