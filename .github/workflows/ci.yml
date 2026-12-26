@@ -63,3 +63,20 @@ jobs:
           name: pravix-production-dist
           path: dist/
           if-no-files-found: error
+
+      - name: Install Playwright browser for live preview inspection
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Inspect live Cloudflare Pages preview (desktop + mobile)
+        env:
+          PRAVIX_PREVIEW_URL: https://feature-pravix-tech-brand-ho.pravix-test-site.pages.dev
+        run: node scripts/visual_qa.mjs
+      - name: Upload rendered screenshots and visual QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pravix-live-visual-qa
+          path: artifacts/visual-qa/
+          if-no-files-found: error
+          retention-days: 14
