@@ -81,18 +81,44 @@ export default function App() {
         <section className="hero container" aria-labelledby="hero-title">
           <div className="hero-copy-block reveal">
             <div className="eyebrow"><i/> INDEPENDENT TECHNOLOGY STUDIO</div>
-            <h1 id="hero-title">Technology that<br/><span>moves work forward.</span></h1>
-            <p className="hero-lede">We design and build websites, software and connected workflows that make everyday business work feel simpler.</p>
-            <div className="hero-actions"><a className="button button-dark" href="#contact">Tell us what you need <Arrow/></a><a className="button button-quiet" href="#capabilities">Explore capabilities <span>↓</span></a></div>
-            <div className="hero-proof"><span><i/> Clear scope</span><span><i/> Thoughtful engineering</span><span><i/> Built to evolve</span></div>
+            <h1 id="hero-title">Digital systems<br/><span>that work better.</span></h1>
+            <p className="hero-lede">Pravix Tech designs and builds thoughtful websites, custom software and connected workflows for businesses ready to work smarter.</p>
+            <div className="hero-actions"><a className="button button-dark" href="#contact">Start a conversation <Arrow/></a><a className="button button-quiet" href="#capabilities">Explore our services <span>↓</span></a></div>
+            <div className="hero-proof"><span><i/> Clear scope</span><span><i/> Thoughtful engineering</span><span><i/> Support beyond launch</span></div>
           </div>
-          <div className="hero-visual reveal" aria-label="Pravix Tech P and V monogram">
-            <div className="visual-grid"/><div className="visual-orbit visual-orbit-one"/><div className="visual-orbit visual-orbit-two"/>
-            <div className="visual-topline"><span>PRAVIX / DIGITAL SYSTEMS</span><span>DESIGN · BUILD · CONNECT</span></div>
-            <div className="visual-core"><div className="core-glow"/><img src="/assets/logo-animated.png" alt="Animated P and V monogram logo" width="224" height="224" fetchPriority="high"/></div>
-            <div className="floating-card floating-card-left"><small>A CLEAR START</small><b>Ideas into systems</b><div className="mini-flow"><i/><i/><i/><i/></div></div>
-            <div className="floating-card floating-card-right"><span className="mini-icon"><Icon kind="link"/></span><span><b>Connected by design</b><small>One considered workflow</small></span><i className="status-pip"/></div>
-            <div className="visual-caption"><span>Technology, with intention.</span><span>BUILD WITH PURPOSE</span></div>
+          <div className="hero-visual reveal" aria-label="Illustrative preview of a connected business workflow">
+            <div className="workspace-preview">
+              <div className="preview-topbar">
+                <div className="preview-brand"><img src="/assets/logo.png" alt="Pravix Tech P and V logo" width="34" height="34"/><span>PRAVIX <b>TECH</b></span></div>
+                <span className="preview-kicker">DIGITAL WORKSPACE <i/></span>
+              </div>
+              <div className="preview-heading">
+                <span className="preview-overline">DESIGNED AROUND YOUR BUSINESS</span>
+                <h2>One connected view<br/><em>of the work that matters.</em></h2>
+                <p>A considered system brings customer experiences and everyday operations together.</p>
+              </div>
+              <div className="preview-flow" aria-label="Example flow from website enquiry to team follow-up">
+                <div className="preview-step">
+                  <span className="step-index">01</span><span className="step-icon"><Icon kind="web"/></span>
+                  <b>Website</b><small>Capture an enquiry</small>
+                </div>
+                <span className="preview-connector"><i/></span>
+                <div className="preview-step">
+                  <span className="step-index">02</span><span className="step-icon step-icon-cyan"><Icon kind="people"/></span>
+                  <b>Customer record</b><small>Keep details together</small>
+                </div>
+                <span className="preview-connector"><i/></span>
+                <div className="preview-step">
+                  <span className="step-index">03</span><span className="step-icon step-icon-violet"><Icon kind="flow"/></span>
+                  <b>Team follow-up</b><small>Make the next step clear</small>
+                </div>
+              </div>
+              <div className="preview-bottom">
+                <span><img src="/assets/logo-animated.png" alt="" width="30" height="30"/> <b>Built with purpose.</b></span>
+                <small>ILLUSTRATIVE WORKFLOW · NOT A LIVE PRODUCT</small>
+              </div>
+            </div>
+            <span className="preview-side-note">DESIGN <i/> BUILD <i/> CONNECT</span>
           </div>
         </section>
 

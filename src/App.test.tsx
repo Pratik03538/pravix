@@ -14,11 +14,15 @@ describe("Pravix Tech homepage", () => {
     expect(app).toContain("Business automation");
     expect(app).toContain("CRM & customer workflows");
     expect(app).toContain("Make the pieces");
+    expect(app).toContain("Digital systems");
+    expect(app).toContain("One connected view");
+    expect(app).toContain("ILLUSTRATIVE WORKFLOW · NOT A LIVE PRODUCT");
   });
 
   it("uses a P+V lettermark and animated PNG asset, not the abstract symbol or old GIF", () => {
     expect(app).toContain("/assets/logo.png");
     expect(app).toContain("/assets/logo-animated.png");
+    expect(app).toContain("Pravix Tech P and V logo");
     expect(app).toContain("Animated P and V monogram logo");
     expect(brand).toContain('font-weight="700"');
     expect(brand).toContain('fill="url(#pFill)">P</text>');
